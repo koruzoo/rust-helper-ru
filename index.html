@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rust — информация об игре</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg2: #111827;
+      --text: #e5e7eb;
+      --text2: #9ca3af;
+      --card: rgba(15, 23, 42, 0.85);
+      --accent: #f97316;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg2: #ffffff;
+      --text: #0f172a;
+      --text2: #475569;
+      --card: #ffffff;
+      --accent: #ea580c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--text2);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--text2);
+      background: var(--bg2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* HERO */
+    .hero {
+      margin-top: 24px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text2);
+    }
+
+    /* SERVER CARD */
+    .server-card {
+      margin-top: 26px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--text2);
+    }
+
+    .server-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .server-card p {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* STEAM BUTTON */
+    .steam-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 1px solid var(--text2);
+    }
+
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .section p, .section li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text2);
+    }
+
+    .list {
+      margin-left: 20px;
+    }
+
+    .list li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="logo">RUST<span>INFO</span></div>
+      <button class="theme-btn" id="themeToggle">Светлая / Тёмная</button>
+    </header>
+
+    <section class="hero">
+      <h1>Rust</h1>
+      <p>
+        Rust — хардкорная онлайн-игра про выживание. Твоя задача — добывать ресурсы,
+        строить базу, рейдить других игроков и защищать свой лут любой ценой.
+      </p>
+    </section>
+
+    <!-- SERVER SECTION -->
+    <div class="server-card">
+      <h2>Мой любимый сервер</h2>
+      <p><strong>Rustoria US Main</strong> — лучший сервер для стабильного онлайна, активного PvP и большого количества игроков.</p>
+
+      <a href="https://steamcommunity.com/id/koruz0/" 
+         class="steam-btn" target="_blank">
+         Мой Steam профиль
+      </a>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section">
+      <h2>Об игре</h2>
+      <p>
+        Ты появляешься на огромной карте почти голым, с камнем и факелом. Дальше —
+        добыча ресурсов, крафт, оружие, стройка и войны между кланами.
+      </p>
+    </section>
+
+    <!-- GAMEPLAY -->
+    <section class="section">
+      <h2>Геймплей</h2>
+      <ul class="list">
+        <li>Сбор ресурсов: дерево, металл, сера, компоненты.</li>
+        <li>Строительство баз: от 1×1 до огромных клановых крепостей.</li>
+        <li>PvP: луки, револьверы, Томпсон, АК, M249.</li>
+        <li>Рейды: взрывчатка, ракеты, C4.</li>
+      </ul>
+    </section>
+
+    <!-- SURVIVAL -->
+    <section class="section">
+      <h2>Выживание</h2>
+      <ul class="list">
+        <li>Не замёрзни в снежном биоме.</li>
+        <li>Сохраняй еду и воду.</li>
+        <li>Берегись животных и радиации.</li>
+        <li>Следи за здоровьем.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+  </script>
+</body>
+</html>
